@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css?family=Noto%20Sans%20Tai%20Viet:700|Noto%20Sans%20Tai%20Viet:400');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Tai Viet';
+    font-weight: 400;
+    background-color: var(--background);
+    color: var(--text);
+    margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;    
+    width: 100%;
+    background: linear-gradient( 45deg, var(--primary), var(--accent) );
+    height: 5rem;
+    display: flex;
+    transform-style: preserve-3d;
+    z-index: 1;
+}
+
+footer {
+    position: absolute;
+    align-items: center;
+    align-content: center;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3rem;
+    width: 100%;
+    background-color: var(--secondary);
+}
+
+#footer_wrapper {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+}
+
+#content {
+    padding: 1em;
+}
+
+#header_left {
+    position: absolute;
+    left: 0;
+    height: 100%;
+}
+
+#header_center {
+    position: absolute;
+    left: 7rem;
+    right: 9rem;
+    top: 50%;
+    animation-duration: 0s;
+    animation: none;
+    transform: translate(0, -50%);
+    align-content: center;
+    justify-content: center;
+}
+
+#header_right {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    display: flex;
+    transform: translate(-0.5rem, 0);
+    
+}
+
+/* Bouton du thème */
+.page_lightmod_button {
+    float: right;
+    height: 5rem;
+    width: 5rem;
+    justify-content: center;
+    display: flex;
+    align-self:center;
+}
+
+.switch {
+    width: 55%;
+    height: 55%;
+    background-color: var(--background);
+    border-radius: 50%;
+    justify-content: center;
+    align-self:center;
+}
+
+input[type="checkbox"]{/*cache la checkbox*/
+    display: none;
+}
+
+.switch_img {
+    height: 100%;
+    width: auto;
+}
+
+/* Gestion du milieu du contenu de la page */
+#center_wrapper {
+    position: absolute;
+    top: 5rem;
+    left: 0;
+    bottom: 5rem;
+    width: 100%;
+    min-height: calc(100% - 8rem);
+    padding: 2vh;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+#center {
+    background-color: var(--background-transparant);
+    position: relative;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Gestion du logo */
+div.logo {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    margin-top: -0.25rem;
+    height: 5rem;
+    width: 5rem;
+    display: flex;
+    justify-content: baseline;
+}
+
+img.logo {
+    height: 100%;
+    width: auto;
+}
+
+#background {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    z-index: -1;
+    transform-origin: 50% 50%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    z-index: -1;
+}
+
+#background img {
+    width: max(150vw, 150vh);
+    height: max(150vw, 150vh);
+    animation: background-rotate 240s linear infinite;
+}
+
+@keyframes background-rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.separation_bar {
+    position: relative;
+    height: 0.3rem;
+    width: 100%;
+    background-color: var(--background-accent-2);
+    border-radius: 0.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-gap: min(1vh, 1vw);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.grid * {
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width:100%;
+}
+
+.alignChilds {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+    grid-area: 0 / 0 / 0 / 0;
+}
+
+.hidden > * {
+    display: none;
+}
+
+.centered_text {
+    text-align: center;
+}
+
+/* Gestion des boutons */
+
+.bigredbutton {
+    padding-left: 4vw;
+    padding-right: 4vw;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
+    background-color: #ee2020;
+    border-radius: 0.75rem;
+    justify-content: center;
+    align-self:center;
+    display: inline-block;
+    text-align: center;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    cursor: pointer;
+    transition: transform 300ms ease-in-out, opacity 300ms ease-in-out;
+    font-weight: bold;
+    width: auto;
+    height: auto;
+}
+
+.bigredbutton:hover {
+    background-color: #ff0000;
+    transform: scale(1.1);
+}
+
+.disabledbigredbutton {
+    padding-left: 4vw;
+    padding-right: 4vw;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
+    background-color: #333333;
+    border-radius: 0.75rem;
+    justify-content: center;
+    align-self:center;
+    display: inline-block;
+    text-align: center;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    cursor: not-allowed;
+    transition: transform 300ms ease-in-out;
+    font-weight: bold;
+    opacity: 0.75;
+    width: auto;
+    height: auto;
+}
+
+.fileinput {
+    background-color: var(--background-accent);
+    border-radius: 5%;
+    transition: transform 300ms ease-in-out background-color 300ms ease-in-out;
+    box-shadow: inset 0 0 min(1vw, 1vh) var(--background-accent-2);
+}
+
+.fileinput:hover {
+    background-color: var(--background-accent-2);
+}
+
+.fileinput > div {
+    margin: 2%;
+    padding: min(8vh, 8vw);
+    height: 96%;
+    width: 96%;
+    transition: border-style 300ms ease-in-out;
+    border-color: aqua;
+    border-style: none;
+    border-spacing: 2% 2%;
+    border-radius: 5%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.fileinput:hover > div {
+    border-style: dashed;
+
+}
+
+#guessZone {
+    width: 100%;
+    height: 50%;	
+}
+
+.pages_index {
+    overflow-y: hidden;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    left: 50%;
+    font-size: 1.6vw;
+}
+
+.pages_index > nav {
+    text-align:center;
+    font-weight: bold;
+}
+
+.pages_index > nav > div {
+    display: inline-block;
+    font-size:120%;
+    font-weight: bold;
+}
+
+.pages_index > nav > div:hover {
+    display: inline-block;
+    font-weight: bold;
+    text-decoration: underline;
+    transform: scale(1.05, 1.05);
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+    text-shadow: 0 0 0 1rem var(--primary);
+}
+
+a:hover {
+    color: var(--text-accent);
+    text-decoration: underline;
+}

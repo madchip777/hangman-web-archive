@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link href="/css/style_light.css" rel="stylesheet" id="lightmod">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/pendu.css" rel="stylesheet">
+    <link href="img/logo.png" rel="icon" type="image/png">
+</head>
+<body>
+    <header>
+        <div id="header_wrapper">
+            <div id="header_left">
+                <div class="logo">
+                    <a href="/" draggable="false">
+                        <img
+                        src = "/img/logo.png"
+                        alt = "ESCALADA"
+                        class="logo"
+                        onclick="javascript:window.location('')"
+                        draggable="false"
+                        >
+                    </a>
+                </div>
+            </div>
+            <div id="header_center" style="display: flex;">
+                <div class="pages_index">
+                  <nav>
+                    <div onclick="location.href='/';">Accueil</div>  -  
+                    <div onclick="location.href='/save';">Gestionnaire sauvegarde</div>  -  
+                    <div onclick="location.href='/select-gamemode';">Choix mod de jeu</div>
+                  </nav>
+                </div>
+            </div>
+            <div id="header_right">
+                <div class="page_lightmod_button">
+                    <input type="checkbox" name="lightmod" id="toggle_switch">
+                    <label for="toggle_switch" class="switch">
+                    <img
+                    src="/img/lightmod_icon_day.png"
+                    alt="Jour"
+                    class="switch_img"
+                    id="img_lightswitch"
+                    draggable="false"
+                    >
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div id="background"><img src="https://cdn.esawebb.org/archives/images/wallpaper5/weic2326a.jpg" id="bg_img"></div>
+    <div id="center_wrapper">
+      <div id="center">
+        {{ template "content" . }}
+      </div>
+    </div>
+    <footer>
+        <div id="footer_wrapper">
+            <!-- contain the copyright -->
+            <p>© 2024 HangmanDeluxWeb; All rights reserved</p>
+        </div>
+    </footer>
+    <script>
+        let lightmod_stylesheet = document.getElementById( "lightmod" );
+        let lightmodbutton = document.getElementById( "toggle_switch" );
+        let lightmodswitchimg = document.getElementById( "img_lightswitch" );
+        let backgroundimg = document.getElementById( "bg_img" );
+
+        function cookie_get(cn) {
+            let decodedCookie = decodeURIComponent(document.cookie).replace(new RegExp('; ', 'g'),';');
+            let ca = decodedCookie.split(';').filter(function(cookie) { return cookie.split('=')[0] == cn; });
+            if (ca.length == 1) { return ca[0].split('=')[1]; }
+            return false;	 
+          };
+    
+          function cookie_lightmod_set(val) {
+            let d = new Date();
+            let expiredays = 60;
+            d.setTime(d.getTime() + (expiredays*24*60*60*1000));
+            let expires = 'expires='+ d.toUTCString();
+            document.cookie = `lightModCookie=${val};${expires};path=/`;
+          };
+    
+          function set_light_mod(n) {
+            if (n == 1) { // night
+              lightmod_stylesheet.href = "/css/style_dark.css";
+              lightmodswitchimg.src = "/img/lightmod_icon_night.png";
+              backgroundimg.style.filter = "invert(1)";
+            } else if (n == 0) { // day
+              lightmod_stylesheet.href = "/css/style_light.css";
+              lightmodswitchimg.src = "/img/lightmod_icon_day.png";
+              backgroundimg.style.filter = "invert(0)";
+            }
+          };
+    
+          lightmodbutton.addEventListener("click", function() {
+            let st = (this.checked) ? 1 : 0;
+            set_light_mod(st);
+            cookie_lightmod_set(st)
+          });
+    
+          window.onload = function() {
+            console.log((cookie_get('lightModCookie')));
+            if (cookie_get('lightModCookie') == 1) {
+              cookie_lightmod_set(Number(cookie_get('lightModCookie')));
+              st = (Number(cookie_get('lightModCookie')) == 1) ? 1 : 0;
+              lightmodbutton.checked = st
+              set_light_mod(st)
+            } else {
+              cookie_lightmod_set(0);
+            }
+          };
+    
+          setTimeout(function() {
+            var body_elems = document.body.querySelectorAll( "body *" )
+            for (let i = 0; i < body_elems.length; i++) {
+              if (body_elems[i].id != "background" && body_elems[i].classList.contains("no_default_transition") == false && body_elems[i].nodeName != "SCRIPT") {
+                body_elems[i].style.transition = "background-color 300ms ease-in-out";
+              }
+            }
+            document.body.style.setProperty("transition", "color 300ms ease-in-out");
+          }, 200);
+      </script>
+    </script>
+</body>
+</html>

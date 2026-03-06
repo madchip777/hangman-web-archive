@@ -1,0 +1,55 @@
+{{ define "content" }}
+
+<div class="grid">
+    <div style="grid-area: 1 / 1 / 2 / 1;">
+        <h3>
+            Vie restantes : {{ .Lives }}<br>
+            Propositions précédentes : {{ .OldGuesses }}<br>
+            Proposer une lettre ou le mot : {{ .HiddenWord }}<br>
+            <!-- AAAAAAAAght : {{ .cacaprout }} -->
+        </h3>
+    </div>
+    <div style="grid-area: 2 / 1 / 8 / 1;">
+        <div class="penduboxy">
+            {{ .PenduDrawing }}
+        </div>
+    </div>
+    <div style="grid-area: 8 / 1 / 10 / 1;">
+        <form method="post" action="{{ .PageDir }}" id="gametypeForm" class="grid" onsubmit="return false">
+            <div style="grid-area: 1 / 1 / 3 / 1;" class="alignChilds">
+                <input type="text" name="guess" id="guessZone" autocomplete="off" autofocus>
+            </div>
+            <div style="grid-area: 3 / 1 / 4 / 1;" class="alignChilds">
+                <div class="disabledbigredbutton no_default_transition" id="FormConfirmButton">Confirmer<br>le choix</div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    var textArea = document.getElementById("guessZone");
+    var form = document.getElementById("gametypeForm")
+    document.getElementById("FormConfirmButton").addEventListener("click", function() {
+        if (textArea.value == "") {
+            return;
+        }
+        form.submit();
+    });
+    // when typing enter, submit the form 
+    textArea.addEventListener("keyup", function(event) {
+        if (event.keyCode === 13) {
+            event.preventDefault();
+            document.getElementById("FormConfirmButton").click();
+        }
+    });
+
+    textArea.addEventListener("input", function() {
+        if (textArea.value == "") {
+            document.getElementById("FormConfirmButton").classList.add("disabledbigredbutton");
+            document.getElementById("FormConfirmButton").classList.remove("bigredbutton");
+        } else {
+            document.getElementById("FormConfirmButton").classList.add("bigredbutton");
+            document.getElementById("FormConfirmButton").classList.remove("disabledbigredbutton");
+        }
+    });
+</script>
+{{ end }}

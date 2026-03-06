@@ -1,0 +1,17 @@
+{{ define "content" }}
+
+<p>Bienvenue sur <strong>Hangman-Delux Web Edition</strong> !</p>
+<div class="bigredbutton no_default_transition" id="playButton">Jouer</div>
+<script>
+    document.getElementById("playButton").addEventListener("click", function() {
+        window.location.href = "/select-gamemode";
+    });
+</script>
+<br>
+<div>
+    <p>Nombre de victoires : {{ .Victories }}</p>
+    <p>Nombre de défaites : {{ .Loses }}</p>    
+</div>
+
+
+{{ end }}

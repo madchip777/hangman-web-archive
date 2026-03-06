@@ -1,0 +1,136 @@
+
+.penduboxy {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    overflow: hidden;
+    white-space: nowrap;
+    /* display: flex; */
+    align-items: center;
+    /* justify-content: center;  */
+    border-radius : 10px;
+    background-color : rgb(126, 126, 126);
+    position: relative;
+}
+
+.pendu10{
+    background-color : red;
+    width : 70%;
+    height : 10%;
+    bottom : -85%;
+    left: 15%;
+    border-radius : 5px;
+    /* transform : rotate(180deg); */
+    position : relative;
+}
+
+
+.pendu9 {
+    background-color : red;
+    width : 60%;
+    height : 8%;
+    bottom : -38%;
+    left: 5%;
+    border-radius : 5px;
+    transform : rotate(90deg);
+    position : relative;
+}
+
+.pendu8 {
+    background-color : red;
+    width : 60%;
+    height : 8%;
+    bottom : 10%;
+    left: 20%;
+    border-radius : 5px;
+    /* transform : rotate(90deg); */
+    position : relative;
+}
+
+.pendu7 {
+    background-color : red;
+    width : 30%;
+    height : 5%;
+    bottom : 10%;
+    left: 30%;
+    border-radius : 5px;
+    transform : rotate(-45deg);
+    position : relative;
+}
+
+.pendu6 {
+    background-color : red;
+    width : 10%;
+    height : 3%;
+    bottom : 30%;
+    left: 63%;
+    border-radius : 5px;
+    transform : rotate(-90deg);
+    position : relative;
+}
+
+.pendu5 {
+    background-color : rgb(0, 0, 0);
+    width : 5%;
+    height : 7.5%;
+    bottom : 35%;
+    left: 65.330%;
+    border-radius : 100%;
+    transform : rotate(-90deg);
+    position : relative;
+}
+
+.pendu4 {
+    background-color : rgb(0, 0, 0);
+    width : 13%;
+    height : 3%;
+    bottom : 37%;
+    left: 61.25%;
+    border-radius : 5px;
+    transform : rotate(-90deg);
+    position : relative;
+}
+
+.pendu3 {
+    background-color : rgb(0, 0, 0);
+    width : 8%;
+    height : 2%;
+    bottom : 51%;
+    left: 61.25%;
+    border-radius : 5px;
+    transform : rotate(-55deg);
+    position : relative;
+}
+
+.pendu2 {
+    background-color : rgb(0, 0, 0);
+    width : 8%;
+    height : 2%;
+    bottom : 60.6%;
+    left: 66.25%;
+    border-radius : 5px;
+    transform : rotate(-125deg);
+    position : relative;
+}
+
+.pendu1 {
+    background-color : rgb(0, 0, 0);
+    width : 8%;
+    height : 2%;
+    bottom : 53.5%;
+    left: 61.25%;
+    border-radius : 5px;
+    transform : rotate(-55deg);
+    position : relative;
+}
+
+.pendu0 {
+    background-color : rgb(0, 0, 0);
+    width : 8%;
+    height : 2%;
+    bottom : 63.1%;
+    left: 66.25%;
+    border-radius : 5px;
+    transform : rotate(-125deg);
+    position : relative;
+}

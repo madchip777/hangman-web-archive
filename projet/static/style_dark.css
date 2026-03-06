@@ -1,0 +1,11 @@
+/*File containing the color codes for the night theme*/
+:root {
+    --text: #fefefe;
+    --background: #1e1c20;
+    --background-transparant: #1e1c20F0;
+    --primary: #4c208d;
+    --secondary: #3c3b3d;
+    --accent: #8c59d9;
+    --background-accent: #343137;
+    --background-accent-2: #4b474f;
+}

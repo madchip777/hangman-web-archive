@@ -1,0 +1,10 @@
+chat
+maison
+pomme
+arbre
+jardin
+voiture
+école
+fleur
+bateau
+fromage

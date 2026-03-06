@@ -1,0 +1,46 @@
+{{ define "content" }}
+
+<div class="grid">
+    <div>
+        <h2 class="centered_text">Choisissez un mode de jeu :</h2>
+    </div>
+    <div>
+        <form method="post" action="{{ .PageDir }}" id="gametypeForm">
+            <select name="gametype" id="gametypeSelect" class="hidden">
+                <option value="1">Facile</option>
+                <option value="2">Normal</option>
+                <option value="3">Difficile</option>
+            </select>
+            <div class="bigredbutton no_default_transition" id="FormLabelOption1">Facile</div>
+            <div class="bigredbutton no_default_transition" id="FormLabelOption2">Normal</div>
+            <div class="bigredbutton no_default_transition" id="FormLabelOption3">Difficile</div>
+            <br>
+            <div class="alignChilds">
+                <div class="{{ if eq .IsOver "true"}}hidden{{else}}bigredbutton no_defaul_transition{{end}}" id="playOldSave">Reprendre la partie</div>
+            </div>
+            <script>
+                var select = document.getElementById("gametypeSelect")
+                var form = document.getElementById("gametypeForm")
+                document.getElementById("FormLabelOption1").addEventListener("click", function() {
+                    select.value = 1;
+                    form.submit();
+                });
+                document.getElementById("FormLabelOption2").addEventListener("click", function() {
+                    select.value = 2;
+                    form.submit();
+                });
+                document.getElementById("FormLabelOption3").addEventListener("click", function() {
+                    select.value = 3;
+                    form.submit();
+                });
+                {{ if ne .IsOver "true"}}
+                document.getElementById("playOldSave").addEventListener("click", function() {
+                    window.location.href = "/game";
+                });
+                {{end}}
+            </script>
+        </form>
+    </div>
+</div>
+
+{{ end }}

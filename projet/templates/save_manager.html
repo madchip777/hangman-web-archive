@@ -1,0 +1,28 @@
+{{ define "content" }}
+<div class="grid">
+    <div style="grid-area: 1 / 1 / 1 / 1">
+        <p>Salut ! Voulez-vous télécharger votre sauvegarde ou en chargé une ?</p>
+    </div>
+    <div style="grid-area: 2 / 1 / 6 / 1" class="grid">
+        <form method="post" action="{{ .PageDir }}" id="saveForm" class="hidden" enctype="multipart/form-data">
+            <button type="submit" name="submit" value="save" class="hidden" id="saveSubmit"></button>
+        </form>
+        <form method="post" action="{{ .PageDir }}" id="loadForm" class="hidden" enctype="multipart/form-data">
+            <button type="submit" name="submit" value="load" class="hidden" id="loadSubmit"></button>
+            <input type="file" name="file" id="file" accept=".txt">
+        </form>
+        <div class="bigredbutton no_default_transition" id="save">Sauvegarder</div>
+        <label for="file" class="fileinput no_default_transition" id="load"><div>Deposer votre sauvegarde<p id="filelocationname"> &gt;&gt;&gt; ici &lt;&lt;&lt; </p></div></label>
+    </div>
+</div>
+<script>
+    form = document.getElementById("saveloadForm");
+    document.getElementById("save").addEventListener("click", function() {
+        document.getElementById("saveSubmit").click();
+    });
+    document.getElementById("file").addEventListener("change", function() {
+        document.getElementById("filelocationname").innerText = document.getElementById("file").files[0].name;
+        document.getElementById("loadSubmit").click();
+    });
+</script>
+{{ end }}
